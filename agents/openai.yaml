@@ -1,4 +1,4 @@
 interface:
   display_name: "Frontend Design Director"
-  short_description: "Route and design polished sites by category"
-  default_prompt: "Design or improve this website using the most appropriate archetype, evidence patterns, and quality gates."
+  short_description: "Direct marketing sites and product interfaces"
+  default_prompt: "Use $frontend-design-director to design or critique this website or product flow, using references and rendered evidence."

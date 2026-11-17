@@ -1,5 +1,7 @@
 # Borrowable code library
 
+For an original app flow and the public page that sells it, see [Proof Desk](../examples/product-ui/REVIEW.md). It uses native HTML and a small local state model.
+
 The examples are optional ingredients, not rules. Search [`../examples/pattern-index.json`](../examples/pattern-index.json) by `archetypes`, `technologies`, or `purpose`, then inspect the listed files.
 
 ## Start with the simplest layer

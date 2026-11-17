@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proof Desk · Review queue</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="desk.js"></script>
+  </head>
+  <body class="desk">
+    <a class="skip" href="#queue-title" hidden>Skip to review content</a>
+    <header class="mast">
+      <a href="website.html" class="mark">Proof Desk<span>.</span></a
+      ><span class="edition">Sample workspace</span>
+    </header>
+    <main class="workspace">
+      <h1 class="sr-only">Proof Desk workspace</h1>
+      <p id="fallback" class="notice">
+        Turn on JavaScript to try the example review flow.
+        <a href="website.html">Read about the demo.</a>
+      </p>
+      <section id="queue" aria-labelledby="queue-title" hidden>
+        <p class="eyebrow">Production / 01</p>
+        <h2 id="queue-title" tabindex="-1">Proof queue</h2>
+        <p class="sub">Check what goes to print.</p>
+        <label class="filter" for="filter"
+          >Show
+          <select id="filter">
+            <option value="all">All proofs</option>
+            <option value="pending">Needs review</option>
+            <option value="approved">Approved</option>
+          </select></label
+        >
+        <ul id="records" class="records">
+          <li>
+            <button
+              type="button"
+              class="record"
+              data-id="fold"
+              aria-pressed="true"
+            >
+              <span class="number">01</span
+              ><span
+                >Fold No. 4 sleeve<small>Packaging · revision 03</small></span
+              ><span class="state">Needs review</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="record"
+              data-id="press"
+              aria-pressed="false"
+            >
+              <span class="number">02</span
+              ><span
+                >Spring press sheet<small>Editorial · revision 02</small></span
+              ><span class="state">Needs review</span>
+            </button>
+          </li>
+        </ul>
+        <p id="empty" hidden>
+          No proofs match this filter.
+          <button class="link" id="clear" type="button">Show all proofs</button>
+        </p>
+      </section>
+      <section id="detail" aria-labelledby="proof-title" hidden>
+        <button type="button" id="back" class="link">← Back to queue</button>
+        <div class="detail-inner">
+          <p class="eyebrow" id="proof-rev">Proof 01 / Revision 03</p>
+          <h2 id="proof-title" tabindex="-1">Fold No. 4 sleeve</h2>
+          <figure class="proof">
+            <div class="plate" aria-hidden="true">
+              <span>FOLD</span><b>04</b><span>FOLD</span>
+            </div>
+            <figcaption id="caption">
+              Sample sleeve artwork · order edition 04 / proof edition 04
+            </figcaption>
+          </figure>
+          <p id="blocker" class="blocker" hidden>
+            Image permission is missing. Keep this proof in review until the
+            permission is on file.
+          </p>
+          <fieldset id="checks">
+            <legend>Before releasing this proof</legend>
+            <label
+              ><input type="checkbox" id="trim" /> Trim and bleed are
+              clear</label
+            >
+            <label
+              ><input type="checkbox" id="edition" /> Edition number matches the
+              order</label
+            >
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="approve" disabled>Approve proof</button>
+            <p id="hint">Verify both checks to approve.</p>
+          </div>
+        </div>
+        <p id="no-selection" hidden>Select a proof from the queue.</p>
+      </section>
+    </main>
+    <footer class="footer">
+      <p id="status" role="status" aria-live="polite"></p>
+      <button type="button" id="undo" class="link" hidden>Undo approval</button>
+      <p class="fixture">
+        Fictional proofs. Changes reset when this page reloads.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -30,6 +30,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         gallery: resolve(import.meta.dirname, "index.html"),
+        productDesk: resolve(import.meta.dirname, "product-ui/index.html"),
+        productDeskSite: resolve(import.meta.dirname, "product-ui/website.html"),
         lab: resolve(import.meta.dirname, "lab.html"),
         northstar: resolve(import.meta.dirname, "vanilla/index.html"),
         commerce: resolve(import.meta.dirname, "commerce/index.html"),

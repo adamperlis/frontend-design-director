@@ -1,6 +1,11 @@
 # Frontend Design Director
 
-A routing-first design-and-build skill for Claude Code and Codex. It classifies the website by buying psychology, then loads a focused playbook for product-led SaaS/AI, developer platforms, fintech/enterprise, ecommerce/physical products, research/editorial sites, or portfolios and high-concept launches.
+Design direction for two jobs: **marketing websites** that prove an offer, and **product interfaces** that let someone finish a task. Use with Claude Code or Codex for new design, substantial redesigns, design critiques, and implementation.
+
+- **Website:** define the visitor's decision, develop a concept from the product, and compare the opening plus first proof at desktop and mobile sizes. The six existing archetypes are available when they help choose evidence.
+- **Product UI:** choose a structure based on the task, build a usable path and a recovery case, and validate how the interface behaves under real content, keyboard use, and narrow widths.
+- **References:** [sources](references/reference-sources.json), [review and research handoff](references/reference-workflow.md), and [paired observations](references/studies/reference-pairings.md) distinguish a screenshot, a working interaction, and source code with reuse terms.
+- **Try both:** [Proof Desk website](examples/product-ui/website.html) and [review workspace](examples/product-ui/index.html) use the same fictional product. Run the examples server below for the styles and interaction. [Review record](examples/product-ui/REVIEW.md).
 
 The reference corpus covers ElevenLabs, Linear, Stripe, Perplexity, Supabase, Cloudflare, Firecrawl, Cursor, Retool, Ramp, Mercury, Prism Science, The Content Architecture, Blink, and Edoardo Lunardi’s Prism case study. Research is **in progress**: the [coverage ledger](references/studies/coverage.md) distinguishes discovery, content extraction, browser capture, and analyst review. Perplexity and Ramp could not be visually studied in the current environment. Do not interpret a fetched page as a completed design study.
 
@@ -24,7 +29,7 @@ git clone https://github.com/adamperlis/frontend-design-director.git ~/.codex/sk
 
 ## Use
 
-Invoke `frontend-design-director` explicitly, or ask the agent to design, build, or critique a marketing site. The skill keeps detailed category playbooks in `references/` so only relevant guidance is loaded.
+Invoke `/frontend-design-director` in Claude Code or `$frontend-design-director` in Codex. Try “Design a site that shows why this product matters” or “Improve our review queue and show what happens when an approval fails.” The [skill](SKILL.md) routes to the applicable playbook.
 
 ## Principles
 
