@@ -76,7 +76,7 @@ try {
   await focusIs(desktop, "undo");
   assert.match(await selected.innerText(), /Approved/);
   assert.match(
-    await desktop.getByRole("status").innerText(),
+    await desktop.locator("#status").innerText(),
     /Fold No. 4 sleeve approved/,
   );
   await desktop.keyboard.press("Enter");
@@ -101,6 +101,31 @@ try {
   await phone.goto(`${base}/product-ui/website.html`);
   await capture(phone, "website-390");
   await phone.getByRole("link", { name: "Review a sample proof" }).tap();
+  const phoneFilter = phone.getByLabel("Show");
+  const fold = phone.getByRole("button", { name: /Fold No. 4 sleeve/ });
+  await phoneFilter.selectOption("pending");
+  await fold.tap();
+  await phone.getByRole("checkbox", { name: /Trim and bleed/ }).tap();
+  await phone.getByRole("checkbox", { name: /Edition number/ }).tap();
+  await phone.getByRole("button", { name: "Approve proof" }).tap();
+  await phone.getByRole("button", { name: /Back to queue/ }).tap();
+  assert.equal(await fold.isVisible(), false);
+  assert.equal(
+    await phone.locator("#result-count").innerText(),
+    "1 of 2 proofs",
+  );
+  await phone.getByRole("button", { name: "Undo approval" }).tap();
+  assert.equal(await phoneFilter.inputValue(), "pending");
+  assert.equal(
+    await phone.locator("#result-count").innerText(),
+    "2 of 2 proofs",
+  );
+  assert.equal(
+    await fold.evaluate((button) => button === document.activeElement),
+    true,
+  );
+  await capture(phone, "workspace-restored-390");
+
   const blocked = phone.getByRole("button", { name: /Spring press sheet/ });
   await blocked.tap();
   await focusIs(phone, "proof-title");

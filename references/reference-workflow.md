@@ -1,6 +1,6 @@
 # Reference workflow: from sightings to design decisions
 
-Use [reference-sources.json](reference-sources.json) to choose where to look. The catalog records access, what each venue is useful for, and whether it can supply visuals, behavior, or source. Its discovery entries are not finished studies.
+Start with [field studies](studies/field-studies.md) for patterns already inspected and [reference-sources.json](reference-sources.json) to choose where to look next. The catalog records where discovery, original work and source can be found.
 
 ## Gather by question
 
@@ -10,6 +10,12 @@ Use [reference-sources.json](reference-sources.json) to choose where to look. Th
 - **When blocked:** keep the lead, mark the missing access, and use another source. Do not bypass access controls or claim a visual or behavioral match based on a search snippet.
 
 For large batches, deduplicate by canonical destination plus state or variant, preserving the discovery link. Use a contact sheet of small candidate thumbnails only when capture is permitted. Group by design question; drop inaccessible, repeated, and irrelevant shots before loading full resolution. Zoom into shortlisted originals and inspect their context, mobile rendition, or adjacent states before promoting them. Record observations without embedding third-party images in the skill. Keep private captures outside the public repository. Do not treat a gallery's ability to show an image as permission to mirror it.
+
+## Compare enough to make a choice
+
+For a public page, find one close reference whose visitor has a similar question and one that answers it with a different composition. Capture both openings and the following proof. For product UI, pair a working flow with a component or implementation reference if the behavior matters. A published clip may help with timing or emphasis while the working example answers how the interaction behaves.
+
+Record the observed detail, the design choice it changes, the condition under which you would choose differently, and the check you will run. A useful note is “Opening A lets a developer copy a runnable command immediately. Opening B explains the prerequisite before showing it. Our command requires a project token, so show the prerequisite next to the preview and test the route to the token screen.” General mood or category tags are useful for finding examples; finish with a decision that can be checked.
 
 ## Handoff for recurring research (including Claude)
 

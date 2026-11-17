@@ -34,16 +34,22 @@ const matches = (proof) =>
   (get("filter").value === "approved" ? proof.approved : !proof.approved);
 
 function render() {
+  let visibleCount = 0;
   for (const row of rows) {
     const proof = proofs[row.dataset.id];
-    row.closest("li").hidden = !matches(proof);
+    const visible = matches(proof);
+    if (visible) visibleCount += 1;
+    row.closest("li").hidden = !visible;
     row.setAttribute("aria-pressed", String(selection === row.dataset.id));
     row.querySelector(".state").textContent = proof.approved
       ? "Approved"
       : "Needs review";
     row.querySelector(".state").classList.toggle("positive", proof.approved);
   }
-  get("empty").hidden = rows.some((row) => !row.closest("li").hidden);
+  const countLabel = `${visibleCount} of ${rows.length} proofs`;
+  if (get("result-count").textContent !== countLabel)
+    get("result-count").textContent = countLabel;
+  get("empty").hidden = visibleCount > 0;
   get("queue").hidden = narrow.matches && mobileDetail;
   get("detail").hidden = narrow.matches && !mobileDetail;
   document.querySelector(".skip").href =
@@ -97,15 +103,23 @@ get("approve").addEventListener("click", () => {
   render();
   get("undo").focus();
 });
+function visibleRow(id) {
+  return rows.find((row) => row.dataset.id === id && !row.closest("li").hidden);
+}
 get("undo").addEventListener("click", () => {
-  const proof = proofs[lastApproval];
+  const restored = lastApproval;
+  const proof = proofs[restored];
   proof.approved = false;
   lastApproval = null;
   get("status").textContent = `${proof.title} returned to review. Checks kept.`;
   render();
-  if (!get("detail").hidden && selection && !get("approve").disabled)
+  if (selection === restored && !get("detail").hidden) {
     get("approve").focus();
-  else get("filter").focus();
+  } else if (narrow.matches && mobileDetail) {
+    get("proof-title").focus();
+  } else {
+    (visibleRow(restored) ?? get("filter")).focus();
+  }
 });
 function filter() {
   if (selection && !matches(proofs[selection])) selection = null;
@@ -121,10 +135,7 @@ get("back").addEventListener("click", () => {
   mobileDetail = false;
   if (selection && !matches(proofs[selection])) selection = null;
   render();
-  const previous = rows.find(
-    (row) => row.dataset.id === origin && !row.closest("li").hidden,
-  );
-  (previous ?? get("filter")).focus();
+  (visibleRow(origin) ?? get("filter")).focus();
 });
 narrow.addEventListener("change", () => {
   if (narrow.matches)

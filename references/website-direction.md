@@ -13,6 +13,19 @@ Choose one primary archetype and, when useful, one secondary influence. This tel
 | Research / editorial | Understand the thesis and see how the work supports it | [Research and editorial](research-editorial.md) |
 | Portfolio / studio / launch | Remember a point of view and see evidence of it | [Portfolio and experimental](portfolio-experimental.md) |
 
+## Choose how the opening earns attention
+
+Match the first proof to what a visitor still needs to learn. Use an actual opening plus the next section to check the sequence.
+
+| Visitor's main doubt | Direction worth testing | Reference |
+|---|---|---|
+| Can I get started today? | Give the reader an executable first step and a clear route to prerequisites or documentation. Save harder claims for evidence with context. | [Astro](studies/field-studies.md#astro--give-technical-visitors-a-way-to-start) |
+| What would this service change in my day? | Tell the story as a process with named participants and artifacts. Pair each person or example with a different stage. | [Decimals](studies/field-studies.md#decimals--show-how-a-service-changes-the-process) |
+| Do I trust their point of view? | Give the lead story or body of work the dominant space. Use its metadata and archive to make the work browsable. Keep reading text legible when display type is expressive. | [Soft Labor](studies/field-studies.md#soft-labor--use-the-publication-itself-as-evidence) |
+| Is the work worth exploring? | Let real work fill the stage. Make switching between projects a visible, labeled action with a reliable static route. | [XK Studio](studies/field-studies.md#xk-studio--use-the-work-as-navigation) |
+
+Build the first two screens with the actual type, copy and media. On the narrow render, identify what the viewport hides and what follows the opening. Check that the mobile order still makes the claim, shows the decisive detail, and gives a usable action. A sharper typeface or new colors cannot compensate when the opening evidence fails this test.
+
 ## Find a concept the brand can own
 
 State the offer in plain language. Then find a distinctive product truth, artifact, material, or point of view: what would be missing if a competitor replaced the logo? Write the direction as **truth → visual device → proof**. If there is no answer, get closer to the actual work, object, or output before styling.

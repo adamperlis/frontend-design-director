@@ -1,8 +1,45 @@
 [
   {
+    "name": "Noiced",
+    "url": "https://noiced.com/",
+    "tracks": [
+      "website"
+    ],
+    "use": "Find distinctive live websites. Follow the credited destination and compare its opening with its first proof.",
+    "access_observed": "Gallery previews loaded. Decimals was followed to the live site and reviewed on desktop and phone.",
+    "reuse": "Discovery and visual study. Check the destination and rights separately."
+  },
+  {
+    "name": "Hover States",
+    "url": "https://www.hoverstat.es/",
+    "tracks": [
+      "website",
+      "motion"
+    ],
+    "use": "Find interaction-led sites with original destinations and studio credits.",
+    "access_observed": "Followed Soft Labor and XK Studio and reviewed desktop and phone captures.",
+    "reuse": "Discovery and credit. Check source and media terms for the individual creator."
+  },
+  {
+    "name": "Fourangled Design Gallery",
+    "url": "https://designgallery.fourangled.com/",
+    "tracks": [
+      "website",
+      "product",
+      "motion"
+    ],
+    "use": "Find individual concepts and clips from social posts; follow the credited Original link.",
+    "access_observed": "Gallery thumbnails, Turbo dashboard images, and Kevser’s Altura clip loaded.",
+    "reuse": "Visual and recorded evidence only. Live behavior, source and rights require individual checks."
+  },
+  {
     "name": "Best Designs on X",
     "url": "https://bestdesignsonx.com/",
-    "tracks": ["website", "product", "motion"],
+    "tracks": [
+      "website",
+      "product",
+      "motion"
+    ],
     "use": "Find current social examples and follow the original creator's link.",
     "access_observed": "Public shell and grid captured. Image placeholders remained; individual items were not verified.",
     "reuse": "Discovery only. Verify original post, code and media terms separately."
@@ -10,7 +47,9 @@
   {
     "name": "Lapa Ninja SaaS",
     "url": "https://www.lapa.ninja/category/saas/",
-    "tracks": ["website"],
+    "tracks": [
+      "website"
+    ],
     "use": "Find comparable public pages and original destinations by category.",
     "access_observed": "Index retrieved by web search; browser capture returned 403.",
     "reuse": "Visual discovery; no reuse rights established."
@@ -18,7 +57,10 @@
   {
     "name": "Mobbin",
     "url": "https://mobbin.com/",
-    "tracks": ["product", "website"],
+    "tracks": [
+      "product",
+      "website"
+    ],
     "use": "Find shipped app screens and flow leads by task and platform.",
     "access_observed": "Public homepage inspected. An individual flow was not reviewed in this sample.",
     "reuse": "Visual discovery; no reuse rights established."
@@ -26,7 +68,9 @@
   {
     "name": "Refero",
     "url": "https://refero.design/",
-    "tracks": ["product"],
+    "tracks": [
+      "product"
+    ],
     "use": "Look for specific screens or components as flow research leads.",
     "access_observed": "Discovered; automated page retrieval yielded no usable content.",
     "reuse": "Visual discovery; no reuse rights established."
@@ -35,7 +79,9 @@
     "name": "shadcn/ui Data Table",
     "url": "https://ui.shadcn.com/docs/components/base/data-table",
     "source": "https://github.com/shadcn-ui/ui",
-    "tracks": ["product"],
+    "tracks": [
+      "product"
+    ],
     "use": "Compare real filtering, selection and column-control behavior in a reusable example.",
     "access_observed": "Public demo captured; guide includes implementation snippets.",
     "reuse": "Repository lists MIT. Verify exact code and separate dependency and asset terms."
@@ -44,7 +90,9 @@
     "name": "GitHub Primer ActionMenu",
     "url": "https://primer.style/product/components/action-menu/",
     "source": "https://github.com/primer/react",
-    "tracks": ["product"],
+    "tracks": [
+      "product"
+    ],
     "use": "Check menu purpose, grouping and keyboard behavior against documented examples.",
     "access_observed": "Public docs and repository retrieved; demo not visually reviewed.",
     "reuse": "Repository lists MIT. Check exact source before adapting."
@@ -53,7 +101,10 @@
     "name": "Codrops Creative Hub",
     "url": "https://tympanus.net/codrops/hub/all/codrops/",
     "source": "https://github.com/codrops/codrops-sketches",
-    "tracks": ["motion", "website"],
+    "tracks": [
+      "motion",
+      "website"
+    ],
     "use": "Trace a motion idea to a live demo, author, and code.",
     "access_observed": "Index retrieved by web search; browser capture returned 403. The sketches repository is a separate source lead.",
     "reuse": "The linked sketches repo lists MIT. Check each specific demo and asset separately."

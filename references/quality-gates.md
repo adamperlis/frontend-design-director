@@ -4,12 +4,16 @@ Use these on implemented work. For critiques, label issues found in a static cap
 
 ## Website
 
+- Compare the chosen source and your rendered opening under the same narrow width or content stress. The rhythms or evidence can inform the page; the resulting hierarchy and artwork should suit its own offer.
+
 - Compare the opening and first proof together at desktop and narrow widths. Can a reader identify the offer and next step? Is there a visual device or piece of evidence that belongs to this brand?
 - Read the page without promotional adjectives. Each section should resolve a new question. Remove generic scaffolding, repeated proof and unsupported claims.
 - Follow a primary route, including any real navigation, demo or form in scope. For a sample action, verify the input, visible change, and honest limits. Mark outside integrations untested.
 - Check the deciding detail at mobile size: crop, label, comparison, real proof, or action. Reorder the story if shrinking conceals it. Images, media, code and type should stay readable and stable.
 
 ## Product UI
+
+- Inspect where a selected item, typed value, or result goes after cancel, undo, back or failure. Record the expected return state when the task spans more than one screen or mode.
 
 - Exercise the focal task from its entry point through an observable outcome. Inspect one relevant failure, empty, permission, or recovery state. Verify related records, counts, selection or state update together where relevant.
 - Use realistic content and a difficult value. Check focused controls, touch and keyboard order, status communication, cancellation and focus return. Compare at narrow and wider sizes; for a component use its likely container widths.

@@ -9,6 +9,10 @@ Proof Desk is a fictional print review product. Open [the public page](website.h
 - **Revision after review:** spaced the phone headline correctly and reduced display tracking, added plain-text edition evidence, and made the sample fall back to a visible explanation instead of presenting inert controls when initialization fails.
 - [Reference notes](../../references/studies/reference-pairings.md) explain the visual and behavior principles behind the two designs. The sample uses original artwork and no third-party UI or demo code. Onest uses its [included license](../public/licenses/onest-OFL.txt).
 
+## Apply the field studies
+
+GitHub Issues keeps query scope and result count visible after an empty search. Excalidraw treats selection and undo as independent. Here, approving a proof in “Needs review” drops it from that list. Undo after returning to the mobile queue restores it under the existing filter, updates the count, and focuses the restored row. [Field studies](../../references/studies/field-studies.md)
+
 ## Evidence
 
 | View | Capture |
@@ -18,7 +22,8 @@ Proof Desk is a fictional print review product. Open [the public page](website.h
 | Website expanded revision comparison, 1440 × 1000 | [Comparison](previews/website-comparison.jpg) |
 | Workspace queue and preview, 1440 × 1000 | [Desktop](previews/workspace-1440.jpg) |
 | Workspace proof with missing permission, 390 × 844 | [Blocked phone proof](previews/workspace-blocked-390.jpg) |
+| Filtered workspace restored by undo, 390 × 844 | [Restored phone queue](previews/workspace-restored-390.jpg) |
 
-`bun run build` passed. The [browser check](../tests/proof-desk.mjs) ran against the production preview in Chrome: keyboard comparison, link into the workspace, approve and undo with focus and status, filter to empty then recover, tap into a restricted record, stay blocked after checking both boxes, and return to the selected row. It checked no page overflow at 320–1440 px for the public page and 320 px for the mobile proof, plus the site comparison and workspace fallback with scripts disabled. Visual review used Chrome captures; there was no screen reader or real-device test.
+`bun run build` passed. The [browser check](../tests/proof-desk.mjs) ran against the production preview in Chrome: keyboard comparison, link into the workspace, approve and undo with focus and status, filter to empty then recover, approval followed by undo from the filtered mobile queue, tap into a restricted record, stay blocked after checking both boxes, and return to the selected row. It checked no page overflow at 320–1440 px for the public page and 320 px for the mobile proof, plus the site comparison and workspace fallback with scripts disabled. Visual review used Chrome captures; there was no screen reader or real-device test.
 
 This sample has two fixtures and local in-memory state, no server, persistence, history-based detail routes, permission service, or print submission. The return control restores focus to the selected proof in the queue. Further production work would test long queues and actual permission and network failures.

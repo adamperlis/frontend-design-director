@@ -14,6 +14,18 @@
 
 For a dashboard ask what someone can decide after seeing each summary. For a workspace ask what must stay persistent as context changes. Choose arrangements accordingly: list/detail when comparing across items matters, single focus when the artifact or decision needs unbroken space, or drill-in when maintenance of context can be handled by back navigation. Avoid turning a working interface into a collection of promotional cards.
 
+## Decide what stays during a transition
+
+Use the interaction that drives the layout to decide what has to remain on screen, what changes, where focus moves, and what the user can undo or reopen.
+
+| Task under pressure | Try | Replay |
+|---|---|---|
+| Pick an item from a long or filtered list | Keep the query and scope visible. Give empty results a recovery action that preserves the rest of the search. | Enter an unmatched term, revise just that term, and confirm the original scope. [GitHub Issues study](studies/field-studies.md#github-issues--keep-scope-visible-when-search-returns-zero) |
+| Create or edit on a canvas | Keep the artifact dominant. Separate active tool, selected object and change history. Reveal object controls after selection. | Select a tool, apply once, inspect which mode remains, then undo. [Excalidraw study and code](studies/field-studies.md#excalidraw--mode-selection-and-undo-are-different-states) |
+| Choose a valid value from suggestions | Distinguish typed text, highlighted option and committed value. Use a primitive with tested keyboard behavior. | Type, arrow to a match, cancel, retry and commit. [React Aria study and code](studies/field-studies.md#react-aria-combobox--distinguish-typed-highlighted-and-committed-values) |
+| Open a result tied to a map or visual workspace | Keep the canvas present while opening details when spatial comparison matters. Consider drill-in if a pane would hide the work. | Open a result and return to the same query, scroll position and selection. [OpenStreetMap study and code](studies/field-studies.md#openstreetmap--product-results-can-change-a-primary-spatial-view) |
+| Set an amount tied to an obligation | Put deadline, amount and shortfall together. Place adjustments close to the next expected effect. | Preview a change, confirm or cancel it, and present a failed save. [Tax set-aside visual study](studies/field-studies.md#turbo--tax-set-aside-dashboard) supplies hierarchy only. |
+
 ## Model the usable slice
 
 Write a concrete scenario with believable data: **arrive → recognize priority → inspect → act → see result → recover**. Use one stressed case that affects the chosen interaction. For each decisive transition, record what changes, where focus goes, how status is announced, what survives back/reload, and how to retry or undo. Use a small state matrix when behavior is consequential:
