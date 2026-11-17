@@ -58,7 +58,21 @@ try {
   await capture(desktop, "website-comparison");
   await desktop.getByRole("link", { name: "Review a sample proof" }).click();
   assert.match(desktop.url(), /product-ui\/index.html$/);
+  const desktopReview = desktop.getByRole("button", {
+    name: "Needs review",
+    exact: true,
+  });
+  const desktopApproved = desktop.getByRole("button", {
+    name: "Approved",
+    exact: true,
+  });
+  assert.equal(await desktopReview.getAttribute("aria-pressed"), "true");
+  await desktop.mouse.move(0, 0);
   await capture(desktop, "workspace-1440");
+  for (const width of [741, 768, 1000, 1440]) {
+    await desktop.setViewportSize({ width, height: 1000 });
+    await noOverflow(desktop, width);
+  }
   const selected = desktop.getByRole("button", { name: /Fold No. 4 sleeve/ });
   const trim = desktop.getByRole("checkbox", { name: /Trim and bleed/ });
   const edition = desktop.getByRole("checkbox", { name: /Edition number/ });
@@ -74,23 +88,53 @@ try {
   await focusIs(desktop, "approve");
   await desktop.keyboard.press("Enter");
   await focusIs(desktop, "undo");
-  assert.match(await selected.innerText(), /Approved/);
+  assert.equal(await selected.isVisible(), false);
+  assert.equal(await desktopReview.locator("span").innerText(), "1");
+  assert.equal(await desktopApproved.locator("span").innerText(), "1");
+  assert.equal(
+    await desktop.locator("#result-count").innerText(),
+    "1 of 2 proofs",
+  );
+  assert.equal(
+    await desktop.locator("#proof-title").innerText(),
+    "Spring press sheet",
+  );
   assert.match(
     await desktop.locator("#status").innerText(),
-    /Fold No. 4 sleeve approved/,
+    /Fold No. 4 sleeve moved to Approved/,
   );
   await desktop.keyboard.press("Enter");
-  await focusIs(desktop, "approve");
+  assert.equal(
+    await selected.evaluate((row) => row === document.activeElement),
+    true,
+  );
   assert.equal((await trim.isChecked()) && (await edition.isChecked()), true);
   assert.match(await selected.innerText(), /Needs review/);
-  await desktop.getByLabel("Show").selectOption("approved");
+  assert.equal(await desktopReview.locator("span").innerText(), "2");
+  assert.equal(await desktopApproved.locator("span").innerText(), "0");
+  await desktopApproved.click();
   assert.equal(
-    await desktop.getByText("No proofs match this filter.").isVisible(),
+    await desktop.getByText("No approved proofs yet.").isVisible(),
     true,
   );
   await desktop.getByRole("button", { name: "Show all proofs" }).click();
-  await focusIs(desktop, "filter");
+  const allFilter = desktop.getByRole("button", { name: "All", exact: true });
+  assert.equal(
+    await allFilter.evaluate((button) => button === document.activeElement),
+    true,
+  );
   assert.equal(await selected.isVisible(), true);
+  await desktop.getByRole("button", { name: "Approve proof" }).click();
+  assert.match(await selected.innerText(), /Approved/);
+  await desktop
+    .locator("#filters")
+    .getByRole("button", { name: "Approved", exact: true })
+    .click();
+  assert.equal(await selected.isVisible(), true);
+  assert.equal(await desktop.locator("#detail-state").innerText(), "Approved");
+  await desktop.getByRole("button", { name: "Undo approval" }).click();
+  assert.equal(await selected.isVisible(), false);
+  assert.equal(await desktopApproved.getAttribute("aria-pressed"), "true");
 
   const phone = await browser.newPage({
     viewport: { width: 390, height: 844 },
@@ -101,21 +145,26 @@ try {
   await phone.goto(`${base}/product-ui/website.html`);
   await capture(phone, "website-390");
   await phone.getByRole("link", { name: "Review a sample proof" }).tap();
-  const phoneFilter = phone.getByLabel("Show");
+  const phoneFilter = phone.getByRole("button", {
+    name: "Needs review",
+    exact: true,
+  });
   const fold = phone.getByRole("button", { name: /Fold No. 4 sleeve/ });
-  await phoneFilter.selectOption("pending");
+  assert.equal(await phoneFilter.getAttribute("aria-pressed"), "true");
+  await capture(phone, "workspace-390");
   await fold.tap();
   await phone.getByRole("checkbox", { name: /Trim and bleed/ }).tap();
   await phone.getByRole("checkbox", { name: /Edition number/ }).tap();
   await phone.getByRole("button", { name: "Approve proof" }).tap();
-  await phone.getByRole("button", { name: /Back to queue/ }).tap();
+  await focusIs(phone, "undo");
   assert.equal(await fold.isVisible(), false);
   assert.equal(
     await phone.locator("#result-count").innerText(),
     "1 of 2 proofs",
   );
+  await capture(phone, "workspace-approved-390");
   await phone.getByRole("button", { name: "Undo approval" }).tap();
-  assert.equal(await phoneFilter.inputValue(), "pending");
+  assert.equal(await phoneFilter.getAttribute("aria-pressed"), "true");
   assert.equal(
     await phone.locator("#result-count").innerText(),
     "2 of 2 proofs",
@@ -145,6 +194,7 @@ try {
   await phone.setViewportSize({ width: 320, height: 800 });
   await noOverflow(phone, 320);
   await phone.getByRole("button", { name: /Back to queue/ }).tap();
+  await noOverflow(phone, 320);
   assert.equal(
     await blocked.evaluate((button) => button === document.activeElement),
     true,
@@ -167,7 +217,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "Proof Desk: site-to-workspace handoff, keyboard approval/undo, filter recovery, touch drill-in and blocker, widths 320–1440, no-JS fallback",
+    "Proof Desk: site entry, keyboard approval and undo, visible filter counts and empty state, mobile approval returns to queue, blocker, widths 320–1440, no-JS fallback",
   );
 } finally {
   await browser.close();

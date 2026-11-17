@@ -69,9 +69,7 @@ figure {
 .eyebrow {
   color: var(--accent);
 }
-.eyebrow,
-.edition,
-.number {
+.eyebrow {
   font: 600 0.74rem/1.5 var(--mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -97,98 +95,6 @@ figure {
 .skip:focus {
   transform: none;
 }
-.workspace {
-  max-width: 1360px;
-  margin: auto;
-  padding: clamp(18px, 4vw, 58px);
-  display: grid;
-  grid-template-columns: minmax(295px, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(18px, 4vw, 68px);
-  min-height: 710px;
-}
-.desk h2 {
-  font-size: clamp(2rem, 4vw, 3.9rem);
-  letter-spacing: -0.045em;
-  line-height: 1.04;
-  margin: 0.4rem 0 0.6rem;
-}
-#proof-title {
-  font-size: clamp(1.7rem, 3.5vw, 2.8rem);
-}
-.sub,
-.fixture,
-#hint {
-  color: var(--dim);
-}
-.filter {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 2rem;
-  font-size: 0.84rem;
-}
-select {
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  background: var(--paper);
-  padding: 0.45rem 0.7rem;
-}
-.result-count {
-  margin: 0.5rem 0;
-  color: var(--dim);
-  font-size: 0.8rem;
-}
-.records {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 1rem;
-  border-top: 1px solid var(--rule);
-}
-.record {
-  width: 100%;
-  text-align: left;
-  display: grid;
-  grid-template-columns: 2ch 1fr auto;
-  gap: 12px;
-  align-items: center;
-  min-height: 68px;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  padding: 10px;
-  font-weight: 700;
-}
-.record[aria-pressed="true"] {
-  background: #eae2fa;
-  box-shadow: inset 3px 0 var(--accent);
-}
-.record:hover {
-  background: #eae2fa;
-}
-.record small {
-  display: block;
-  font-weight: 400;
-  color: var(--dim);
-}
-.state {
-  font-size: 0.72rem;
-  font-weight: 550;
-  color: var(--dim);
-}
-.positive {
-  color: #225236;
-}
-#detail {
-  border-inline-start: 1px solid var(--rule);
-  padding-inline-start: clamp(16px, 4vw, 60px);
-}
-.proof {
-  padding: clamp(14px, 2vw, 24px);
-  margin: 1.2rem 0;
-  background: var(--sheet);
-}
-.proof figcaption,
 .specimen figcaption {
   font: 0.7rem/1.4 var(--mono);
   padding-top: 9px;
@@ -215,38 +121,6 @@ select {
   font: 600 clamp(0.6rem, 1.3vw, 1rem) / 1 var(--mono);
   letter-spacing: 0.08em;
 }
-fieldset {
-  margin: 1rem 0;
-  border: 0;
-  padding: 0;
-}
-legend {
-  font-weight: 750;
-}
-fieldset label {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-}
-input[type="checkbox"] {
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: var(--accent);
-}
-.blocker,
-.notice {
-  border-left: 3px solid #943a2a;
-  background: #f7e3dc;
-  padding: 0.75rem 1rem;
-}
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.actions button,
 .button {
   display: inline-flex;
   gap: 1rem;
@@ -258,30 +132,10 @@ input[type="checkbox"] {
   border-radius: 3px;
   font-weight: 700;
 }
-.actions button:disabled {
-  background: #e4ddec;
-  color: #554d60;
-}
-#hint {
-  font-size: 0.83rem;
-}
-.footer,
 .site-footer {
   border-top: 1px solid var(--rule);
   padding: 12px max(20px, calc((100% - 1280px) / 2));
   font-size: 0.83rem;
-}
-.footer {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-}
-.footer #status:empty {
-  margin: 0;
-}
-.fixture {
-  flex: 0 0 100%;
 }
 .site main {
   max-width: 1400px;
@@ -391,43 +245,19 @@ summary {
   letter-spacing: -0.1em;
 }
 @media (max-width: 740px) {
-  .workspace,
   .opening,
   .evidence {
     grid-template-columns: minmax(0, 1fr);
   }
-  .workspace {
-    min-height: 0;
-  }
-  #detail {
-    border: 0;
-    padding: 0;
-  }
-  #back {
-    margin-bottom: 1rem;
-  }
-  .mast .edition {
-    font-size: 0.66rem;
-  }
   .mast .link {
     max-width: 16ch;
     text-align: right;
-  }
-  .record {
-    grid-template-columns: 2ch 1fr;
-    gap: 3px 12px;
-  }
-  .state {
-    grid-column: 2;
   }
   .site h1 {
     font-size: clamp(3.5rem, 15vw, 7rem);
   }
   .plate b {
     font-size: clamp(3rem, 15vw, 6rem);
-  }
-  .proof {
-    margin: 1rem 0;
   }
 }
 
@@ -441,8 +271,4 @@ summary {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-#fallback {
-  grid-column: 1/-1;
-  align-self: start;
 }

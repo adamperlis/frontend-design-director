@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Proof Desk · Review queue</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="queue.css" />
     <script type="module" src="desk.js"></script>
   </head>
   <body class="desk">
     <a class="skip" href="#queue-title" hidden>Skip to review content</a>
     <header class="mast">
-      <a href="website.html" class="mark">Proof Desk<span>.</span></a
-      ><span class="edition">Sample workspace</span>
+      <a href="website.html" class="mark">Proof Desk<span>.</span></a>
+      <a class="link" href="website.html">About the sample</a>
     </header>
     <main class="workspace">
       <h1 class="sr-only">Proof Desk workspace</h1>
@@ -20,18 +21,30 @@
         <a href="website.html">Read about the demo.</a>
       </p>
       <section id="queue" aria-labelledby="queue-title" hidden>
-        <p class="eyebrow">Production / 01</p>
         <h2 id="queue-title" tabindex="-1">Proof queue</h2>
-        <p class="sub">Check what goes to print.</p>
-        <label class="filter" for="filter"
-          >Show
-          <select id="filter">
-            <option value="all">All proofs</option>
-            <option value="pending">Needs review</option>
-            <option value="approved">Approved</option>
-          </select></label
+        <div
+          id="filters"
+          class="filters"
+          role="group"
+          aria-label="Filter proofs"
         >
-        <p id="result-count" class="result-count" role="status"></p>
+          <button type="button" data-filter="pending" aria-pressed="true">
+            Needs review <span aria-hidden="true"></span>
+          </button>
+          <button type="button" data-filter="approved" aria-pressed="false">
+            Approved <span aria-hidden="true"></span>
+          </button>
+          <button type="button" data-filter="all" aria-pressed="false">
+            All <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="activity" id="activity">
+          <p id="status" role="status"></p>
+          <button type="button" id="undo" class="link" hidden>
+            Undo approval
+          </button>
+        </div>
+        <p id="result-count" class="sr-only" role="status"></p>
         <ul id="records" class="records">
           <li>
             <button
@@ -40,10 +53,13 @@
               data-id="fold"
               aria-pressed="true"
             >
-              <span class="number">01</span
-              ><span
-                >Fold No. 4 sleeve<small>Packaging · revision 03</small></span
-              ><span class="state">Needs review</span>
+              <span class="thumb sleeve" aria-hidden="true">04</span>
+              <span class="record-body">
+                <strong>Fold No. 4 sleeve</strong>
+                <small>Packaging · Rev. 03</small>
+                <span class="state">Needs review</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
             </button>
           </li>
           <li>
@@ -53,26 +69,36 @@
               data-id="press"
               aria-pressed="false"
             >
-              <span class="number">02</span
-              ><span
-                >Spring press sheet<small>Editorial · revision 02</small></span
-              ><span class="state">Needs review</span>
+              <span class="thumb press" aria-hidden="true">02</span>
+              <span class="record-body">
+                <strong>Spring press sheet</strong>
+                <small>Editorial · Rev. 02</small>
+                <span class="state" data-state="blocked">Blocked</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
             </button>
           </li>
         </ul>
-        <p id="empty" hidden>
-          No proofs match this filter.
+        <div id="empty" class="empty" hidden>
+          <p id="empty-message"></p>
           <button class="link" id="clear" type="button">Show all proofs</button>
-        </p>
+        </div>
       </section>
       <section id="detail" aria-labelledby="proof-title" hidden>
         <button type="button" id="back" class="link">← Back to queue</button>
         <div class="detail-inner">
-          <p class="eyebrow" id="proof-rev">Proof 01 / Revision 03</p>
-          <h2 id="proof-title" tabindex="-1">Fold No. 4 sleeve</h2>
+          <div class="proof-heading">
+            <div>
+              <p class="eyebrow" id="proof-rev">Proof 01 / Revision 03</p>
+              <h2 id="proof-title" tabindex="-1">Fold No. 4 sleeve</h2>
+            </div>
+            <span id="detail-state" class="state">Needs review</span>
+          </div>
           <figure class="proof">
-            <div class="plate" aria-hidden="true">
-              <span>FOLD</span><b>04</b><span>FOLD</span>
+            <div class="proof-board" aria-hidden="true">
+              <div class="plate">
+                <span>FOLD</span><b>04</b><span>FOLD</span>
+              </div>
             </div>
             <figcaption id="caption">
               Sample sleeve artwork · order edition 04 / proof edition 04
@@ -82,28 +108,30 @@
             Image permission is missing. Keep this proof in review until the
             permission is on file.
           </p>
-          <fieldset id="checks">
-            <legend>Before releasing this proof</legend>
-            <label
-              ><input type="checkbox" id="trim" /> Trim and bleed are
-              clear</label
-            >
-            <label
-              ><input type="checkbox" id="edition" /> Edition number matches the
-              order</label
-            >
-          </fieldset>
-          <div class="actions">
-            <button type="button" id="approve" disabled>Approve proof</button>
-            <p id="hint">Verify both checks to approve.</p>
+          <div class="release">
+            <fieldset id="checks">
+              <legend>Release checks</legend>
+              <label
+                ><input type="checkbox" id="trim" /> Trim and bleed are
+                clear</label
+              >
+              <label
+                ><input type="checkbox" id="edition" /> Edition number matches
+                the order</label
+              >
+            </fieldset>
+            <div class="actions">
+              <p id="hint">Verify both checks to approve.</p>
+              <button type="button" id="approve" disabled>Approve proof</button>
+            </div>
           </div>
         </div>
-        <p id="no-selection" hidden>Select a proof from the queue.</p>
+        <p id="no-selection" class="empty" hidden>
+          Select a proof from the queue.
+        </p>
       </section>
     </main>
     <footer class="footer">
-      <p id="status" role="status" aria-live="polite"></p>
-      <button type="button" id="undo" class="link" hidden>Undo approval</button>
       <p class="fixture">
         Fictional proofs. Changes reset when this page reloads.
       </p>
