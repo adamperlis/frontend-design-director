@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foldout notes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #eadccc;
+        color: #3b2a22;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      details {
+        width: min(100%, 348px);
+        background: #fff9ee;
+        border: 1px solid #c4a992;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px #73482013;
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        padding: 14px 16px;
+        min-height: 48px;
+        font-weight: 660;
+      }
+      summary::marker {
+        content: "";
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:focus-visible {
+        outline: 2px solid #744827;
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      summary .glyph {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #eddbca;
+        font-weight: 500;
+      }
+      .glyph::after {
+        content: "+";
+      }
+      details[open] .glyph::after {
+        content: "−";
+      }
+      .notes {
+        padding: 0 16px 14px;
+      }
+      details[open] .notes {
+        animation: unfold 0.25s ease-out;
+      }
+      .notes p {
+        margin: 0;
+        border-top: 1px solid #dfcbbb;
+        padding-top: 9px;
+        color: #563e30;
+      }
+      @keyframes unfold {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        details[open] .notes {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <details>
+      <summary>
+        Paper and finish <span class="glyph" aria-hidden="true"></span>
+      </summary>
+      <div class="notes">
+        <p>
+          250 gsm recycled stock with a matte finish. Available in natural
+          white.
+        </p>
+      </div>
+    </details>
+  </body>
+</html>

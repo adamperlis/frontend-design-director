@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Split view</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: #e9dfd3;
+        color: #33241e;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      figure {
+        width: min(100%, 360px);
+        margin: 0;
+      }
+      .print {
+        height: clamp(132px, 58vh, 175px);
+        --split: 50%;
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font:
+          700 clamp(40px, 15vw, 64px) / 1 Georgia,
+          serif;
+        letter-spacing: -0.08em;
+      }
+      .soft {
+        color: #712e34;
+        background: repeating-linear-gradient(
+          132deg,
+          #e5987a 0 12px,
+          #f2b994 12px 24px
+        );
+      }
+      .ink {
+        color: #efe5d0;
+        background: repeating-linear-gradient(
+          48deg,
+          #33495b 0 12px,
+          #415f74 12px 24px
+        );
+        clip-path: inset(0 0 0 var(--split));
+      }
+      .handle {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        bottom: 0;
+        left: var(--split);
+        width: 2px;
+        transform: translateX(-50%);
+        background: #fff;
+        pointer-events: none;
+      }
+      .handle::after {
+        content: "‹ ›";
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        color: #33241e;
+        font-size: 14px;
+      }
+      .range {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      .print:focus-within {
+        outline: 2px solid #563c32;
+        outline-offset: 4px;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font:
+          11px/1.5 ui-monospace,
+          monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <figure>
+      <div class="print">
+        <div class="layer soft" aria-hidden="true">PRINT</div>
+        <div class="layer ink" aria-hidden="true">PRINT</div>
+        <div class="handle" aria-hidden="true"></div>
+        <input
+          type="range"
+          class="range"
+          id="split"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Warm and cool artwork split"
+          aria-valuetext="50 percent warm"
+        />
+      </div>
+      <figcaption><span>WARM INK</span><span>COOL INK</span></figcaption>
+    </figure>
+    <script>
+      const range = document.querySelector("#split");
+      range.addEventListener("input", () => {
+        document
+          .querySelector(".print")
+          .style.setProperty("--split", range.value + "%");
+        range.setAttribute("aria-valuetext", range.value + " percent warm");
+      });
+    </script>
+  </body>
+</html>

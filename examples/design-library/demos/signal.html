@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal plot</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #dce7c2;
+        color: #25321f;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      figure {
+        margin: 0;
+        width: min(100%, 536px);
+      }
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      header span {
+        display: block;
+      }
+      .label,
+      .day,
+      .ticks {
+        font:
+          11px/1.4 ui-monospace,
+          monospace;
+      }
+      output {
+        display: block;
+        font-size: clamp(38px, 14vw, 52px);
+        line-height: 1;
+        font-weight: 650;
+        letter-spacing: -0.08em;
+        font-variant-numeric: tabular-nums;
+      }
+      .day {
+        padding-bottom: 3px;
+      }
+      .plot {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        align-items: end;
+        gap: clamp(4px, 2vw, 12px);
+        height: 98px;
+        padding-inline: 5px;
+        border-bottom: 1px solid #7b8864;
+        background: repeating-linear-gradient(
+          to top,
+          transparent 0 23px,
+          #a1af8b 24px 25px
+        );
+      }
+      .bar {
+        height: var(--value);
+        background: #829566;
+        border-radius: 4px 4px 0 0;
+      }
+      .bar.active {
+        background: #294534;
+      }
+      .ticks {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 3px 0;
+      }
+      input {
+        display: block;
+        margin: 8px 0 0;
+        width: 100%;
+        cursor: ew-resize;
+        accent-color: #294534;
+      }
+      input:focus-visible {
+        outline: 2px solid #294534;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <figure>
+      <header>
+        <div>
+          <span class="label">Active sessions</span
+          ><output for="day" id="total">128</output>
+        </div>
+        <span class="day" id="label">Thu, Nov 12</span>
+      </header>
+      <div class="plot" id="bars" aria-hidden="true"></div>
+      <div class="ticks" aria-hidden="true">
+        <span>MON</span><span>TUE</span><span>WED</span><span>THU</span
+        ><span>FRI</span><span>SAT</span><span>SUN</span>
+      </div>
+      <input
+        id="day"
+        type="range"
+        min="0"
+        max="6"
+        value="3"
+        aria-label="Day of week"
+      />
+    </figure>
+    <script>
+      const readings = [72, 101, 92, 128, 113, 66, 85];
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const picker = document.querySelector("#day");
+      const bars = readings.map((reading) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.setProperty("--value", (reading / 140) * 100 + "%");
+        document.querySelector("#bars").append(bar);
+        return bar;
+      });
+      function update() {
+        const index = Number(picker.value);
+        const date = days[index] + ", Nov " + (index + 9);
+        document.querySelector("#label").textContent = date;
+        document.querySelector("#total").value = readings[index];
+        picker.setAttribute(
+          "aria-valuetext",
+          date + ", " + readings[index] + " active sessions",
+        );
+        bars.forEach((bar, i) => bar.classList.toggle("active", i === index));
+      }
+      picker.addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>

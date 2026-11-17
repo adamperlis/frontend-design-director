@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Priority list</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: #e8e1f3;
+        color: #322746;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(100%, 340px);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        letter-spacing: -0.035em;
+      }
+      ol {
+        list-style: none;
+        display: grid;
+        gap: 5px;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 3px 5px 3px 10px;
+        background: #f9f6fe;
+        border: 1px solid #c9bedb;
+        border-radius: 6px;
+      }
+      li.over {
+        outline: 2px dashed #674f8d;
+        outline-offset: -2px;
+      }
+      li.dragging {
+        opacity: 0.45;
+      }
+      .grip {
+        color: #665478;
+        display: inline-grid;
+        place-items: center;
+        min-width: 28px;
+        min-height: 32px;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      button {
+        border: 1px solid #d1c8df;
+        border-radius: 4px;
+        background: #f0eaf9;
+        color: #3e2e57;
+        font: inherit;
+        min-width: 32px;
+        min-height: 32px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 2px solid #674f8d;
+        outline-offset: 1px;
+      }
+      #status {
+        min-height: 18px;
+        margin: 7px 0 0;
+        color: #4f435d;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Next up</h1>
+      <ol id="list"></ol>
+      <p id="status" role="status">Drag a handle or use the arrows.</p>
+    </main>
+    <script>
+      const order = ["Outline", "Prototype", "Review"];
+      const list = document.querySelector("#list");
+      const status = document.querySelector("#status");
+      function move(label, target, direction) {
+        const index = order.indexOf(label);
+        if (index === target || target < 0 || target >= order.length) return;
+        order.splice(index, 1);
+        order.splice(target, 0, label);
+        status.textContent = label + " moved to position " + (target + 1) + ".";
+        draw(label, direction);
+      }
+      function draw(refocus, direction) {
+        let focusTarget;
+        const rows = order.map((label, index) => {
+          const item = document.createElement("li");
+          const name = document.createElement("span");
+          const grip = document.createElement("span");
+          grip.className = "grip";
+          grip.setAttribute("aria-hidden", "true");
+          grip.textContent = "⠿";
+          name.append(grip, label);
+          item.append(name);
+          const actions = document.createElement("span");
+          [-1, 1].forEach((step) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = step < 0 ? "↑" : "↓";
+            button.setAttribute(
+              "aria-label",
+              "Move " + label + (step < 0 ? " up" : " down"),
+            );
+            button.disabled = index + step < 0 || index + step >= order.length;
+            button.addEventListener("click", () =>
+              move(label, index + step, step),
+            );
+            if (
+              refocus === label &&
+              !button.disabled &&
+              (!focusTarget || step === direction)
+            )
+              focusTarget = button;
+            actions.append(button);
+          });
+          item.append(actions);
+          let pointer;
+          let target;
+          grip.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            pointer = event.pointerId;
+            grip.setPointerCapture(pointer);
+            item.classList.add("dragging");
+          });
+          grip.addEventListener("pointermove", (event) => {
+            if (event.pointerId !== pointer) return;
+            target?.classList.remove("over");
+            target = document
+              .elementFromPoint(event.clientX, event.clientY)
+              ?.closest("li");
+            if (target !== item) target?.classList.add("over");
+          });
+          function resetDrag() {
+            pointer = undefined;
+            item.classList.remove("dragging");
+            target?.classList.remove("over");
+            target = undefined;
+          }
+          grip.addEventListener("pointerup", (event) => {
+            if (event.pointerId !== pointer) return;
+            const over = target;
+            resetDrag();
+            if (over) move(label, Array.from(list.children).indexOf(over));
+          });
+          grip.addEventListener("pointercancel", resetDrag);
+          grip.addEventListener("lostpointercapture", resetDrag);
+          return item;
+        });
+        list.replaceChildren(...rows);
+        if (direction) focusTarget?.focus();
+      }
+      draw();
+    </script>
+  </body>
+</html>

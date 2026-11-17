@@ -50,4 +50,4 @@ Keyboard use, touch, focus return, errors, overflow, and zoom are parts of the l
 
 ## Worked example
 
-[Proof Desk](../examples/product-ui/index.html) is a fictional review queue. On wide screens the queue and checklist stay visible together. At narrow widths reviewers drill in and return to the same position. A row asks a real question: can this proof ship? The checklist yields a visible state change, and undo restores the pending decision without dropping the work. See [the review record](../examples/product-ui/REVIEW.md) for the decisions and checked behavior.
+[Switchyard](../examples/design-library/index.html) is a working design library. The main task is to find a pattern, try it, and take its source. Filter by purpose, narrow by input, and operate the examples directly. Check the empty search, keyboard selection in Command finder, focus after Undo, and the source drawer. See [the review notes](../examples/design-library/REVIEW.md) for how the examples adapt Bencho and Details.

@@ -93,3 +93,7 @@ The gallery loaded a three-second clip of a compact FAQ above a wider footer; bl
 The strongest recurring finding is a design decision that can be checked in the relevant state. The Decimals service site and Astro developer site deliberately prioritize different kinds of evidence. Both can work. The Turbo concept crop suggests hierarchy; GitHub Issues and React Aria demonstrate what happens after an input. Movement and visual identity work similarly: the XK and Soft Labor studies suggest distinctive approaches while exposing contrast or legibility checks those approaches need.
 
 This sample covers six website destinations at capture time; four are developed above. Penpot and Twofold were screened but were not promoted to full studies, because a cookie overlay and partially loaded opening, respectively, limited the first pass. It covers four working desktop interactions and two social concepts. The actual output of Adam's Claude research task has not been confirmed, and these observations are not a benchmark of design quality.
+
+## Design library references
+
+The [Switchyard review](../../examples/design-library/REVIEW.md) records two additional desktop studies. Bencho informed running the interaction directly in a catalog card and identifying its input. Details' free vault informed the separate purpose filter and putting implementation context next to the code.

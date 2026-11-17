@@ -30,6 +30,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         gallery: resolve(import.meta.dirname, "index.html"),
+        designLibrary: resolve(import.meta.dirname, "design-library/index.html"),
         productDesk: resolve(import.meta.dirname, "product-ui/index.html"),
         productDeskSite: resolve(import.meta.dirname, "product-ui/website.html"),
         lab: resolve(import.meta.dirname, "lab.html"),

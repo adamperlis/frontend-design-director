@@ -108,5 +108,28 @@
     "use": "Trace a motion idea to a live demo, author, and code.",
     "access_observed": "Index retrieved by web search; browser capture returned 403. The sketches repository is a separate source lead.",
     "reuse": "The linked sketches repo lists MIT. Check each specific demo and asset separately."
+  },
+  {
+    "name": "Bencho",
+    "url": "https://bencho.dev/",
+    "tracks": [
+      "product",
+      "motion"
+    ],
+    "use": "Study how to make a live interaction usable directly in a catalog card and how to filter by input.",
+    "access_observed": "Desktop gallery and visible input filters inspected.",
+    "reuse": "Reference for catalog behavior. Check the license before reusing any code or assets."
+  },
+  {
+    "name": "Details free vault",
+    "url": "https://www.details.so/vault/category/free",
+    "tracks": [
+      "website",
+      "product",
+      "motion"
+    ],
+    "use": "Study categories by use and how a code panel explains where to integrate an interaction.",
+    "access_observed": "Desktop category grid and the Number Flow documentation drawer inspected.",
+    "reuse": "Check the individual resource and its dependencies. The Switchyard sample uses independently written examples."
   }
 ]

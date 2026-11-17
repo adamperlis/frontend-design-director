@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release switch</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 18px;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #292940;
+        color: #f4f2ff;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(100%, 244px);
+        text-align: center;
+      }
+      .beacon {
+        display: grid;
+        place-items: center;
+        margin: 0 auto 22px;
+        width: 88px;
+        height: 88px;
+        border: 1px solid #8582aa;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 10px #ffffff0c,
+          0 0 0 20px #ffffff08;
+        transition:
+          background 0.24s,
+          border-color 0.24s;
+      }
+      .beacon::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1px solid #c7c2ed;
+      }
+      main[data-released] .beacon {
+        background: #414361;
+        border-color: #aff7d6;
+      }
+      main[data-released] .beacon::before {
+        background: #aff7d6;
+        border-color: #aff7d6;
+        box-shadow: 0 0 22px #aff7d6;
+      }
+      strong {
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+      p {
+        color: #d2cfe9;
+        margin: 2px 0 17px;
+      }
+      button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        min-height: 44px;
+        width: 100%;
+        padding: 6px 10px 6px 14px;
+        border: 1px solid #8582aa;
+        border-radius: 8px;
+        color: white;
+        background: #393952;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .track {
+        height: 22px;
+        width: 38px;
+        border-radius: 20px;
+        background: #171727;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .track::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        background: #e1dfff;
+        border-radius: 50%;
+        transition: transform 0.22s;
+      }
+      button[aria-checked="true"] .track {
+        background: #427560;
+      }
+      button[aria-checked="true"] .track::before {
+        transform: translateX(16px);
+      }
+      button:focus-visible {
+        outline: 2px solid #aff7d6;
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="beacon" aria-hidden="true"></div>
+      <div role="status">
+        <strong>Draft</strong>
+        <p>Visible to your team.</p>
+      </div>
+      <button type="button" role="switch" aria-checked="false">
+        Publish release <span class="track" aria-hidden="true"></span>
+      </button>
+    </main>
+    <script>
+      const button = document.querySelector("button");
+      button.addEventListener("click", () => {
+        const released = button.getAttribute("aria-checked") === "false";
+        button.setAttribute("aria-checked", String(released));
+        document
+          .querySelector("main")
+          .toggleAttribute("data-released", released);
+        document.querySelector("strong").textContent = released
+          ? "Live"
+          : "Draft";
+        document.querySelector("p").textContent = released
+          ? "Visible to everyone."
+          : "Visible to your team.";
+      });
+    </script>
+  </body>
+</html>
