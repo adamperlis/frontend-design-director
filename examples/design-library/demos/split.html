@@ -11,82 +11,58 @@
       body {
         margin: 0;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 16px;
-        background: #e9dfd3;
-        color: #33241e;
+        background: #201b1c;
+        color: #f6e6db;
         font:
-          14px/1.4 system-ui,
+          12px/1.4 system-ui,
           sans-serif;
       }
-      figure {
-        width: min(100%, 360px);
-        margin: 0;
-      }
-      .print {
-        height: clamp(132px, 58vh, 175px);
-        --split: 50%;
-        position: relative;
-        overflow: hidden;
-        border-radius: 8px;
-      }
-      .layer {
+      .compare {
         position: absolute;
         inset: 0;
-        display: grid;
-        place-items: center;
-        font:
-          700 clamp(40px, 15vw, 64px) / 1 Georgia,
-          serif;
-        letter-spacing: -0.08em;
+        overflow: hidden;
+        --split: 50%;
+        margin: 0;
       }
-      .soft {
-        color: #712e34;
-        background: repeating-linear-gradient(
-          132deg,
-          #e5987a 0 12px,
-          #f2b994 12px 24px
-        );
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
-      .ink {
-        color: #efe5d0;
-        background: repeating-linear-gradient(
-          48deg,
-          #33495b 0 12px,
-          #415f74 12px 24px
-        );
+      .cool {
         clip-path: inset(0 0 0 var(--split));
       }
       .handle {
         position: absolute;
-        z-index: 1;
-        top: 0;
-        bottom: 0;
-        left: var(--split);
-        width: 2px;
-        transform: translateX(-50%);
-        background: #fff;
+        inset: 0 auto 0 var(--split);
         pointer-events: none;
+        width: 1px;
+        transform: translateX(-50%);
+        background: #ffffffa6;
       }
       .handle::after {
-        content: "‹ ›";
-        display: grid;
-        place-items: center;
+        content: "‹  ›";
         position: absolute;
         top: 50%;
-        left: 50%;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
         transform: translate(-50%, -50%);
-        background: #fff;
-        color: #33241e;
-        font-size: 14px;
+        background: #efeced;
+        border: 1px solid #f4f3f2;
+        box-shadow: 0 4px 20px #05050880;
+        color: #17171c;
+        border-radius: 50%;
+        font: 600 17px/1 system-ui;
+        white-space: pre;
       }
-      .range {
+      input {
         position: absolute;
-        z-index: 2;
         inset: 0;
         width: 100%;
         height: 100%;
@@ -95,44 +71,137 @@
         cursor: ew-resize;
         touch-action: pan-y;
       }
-      .print:focus-within {
-        outline: 2px solid #563c32;
-        outline-offset: 4px;
+      .compare:focus-within::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 2px solid #f9ebff;
+        border-radius: 8px;
+        pointer-events: none;
       }
-      figcaption {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 8px;
-        font:
-          11px/1.5 ui-monospace,
-          monospace;
+      .label {
+        position: absolute;
+        bottom: 14px;
+        border: 1px solid #ffffff3b;
+        background: #211c24ae;
+        border-radius: 5px;
+        padding: 5px 8px;
+        pointer-events: none;
+      }
+      .warm-label {
+        left: 14px;
+      }
+      .cool-label {
+        right: 14px;
       }
     </style>
   </head>
   <body>
-    <figure>
-      <div class="print">
-        <div class="layer soft" aria-hidden="true">PRINT</div>
-        <div class="layer ink" aria-hidden="true">PRINT</div>
-        <div class="handle" aria-hidden="true"></div>
-        <input
-          type="range"
-          class="range"
-          id="split"
-          min="0"
-          max="100"
-          value="50"
-          aria-label="Warm and cool artwork split"
-          aria-valuetext="50 percent warm"
-        />
-      </div>
-      <figcaption><span>WARM INK</span><span>COOL INK</span></figcaption>
+    <figure
+      class="compare"
+      aria-label="Compare two palettes applied to the same rendered form"
+    >
+      <canvas class="warm" width="640" height="410" aria-hidden="true"></canvas>
+      <canvas class="cool" width="640" height="410" aria-hidden="true"></canvas>
+      <span class="handle" aria-hidden="true"></span>
+      <span class="label warm-label" aria-hidden="true">Copper</span>
+      <span class="label cool-label" aria-hidden="true">Glacier</span>
+      <input
+        type="range"
+        id="split"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Warm and cool material split"
+        aria-valuetext="50 percent warm"
+      />
     </figure>
     <script>
+      const palettes = {
+        warm: {
+          background: [44, 22, 24],
+          shade: [41, 10, 16],
+          mid: [189, 69, 43],
+          light: [255, 202, 143],
+        },
+        cool: {
+          background: [18, 27, 51],
+          shade: [9, 17, 42],
+          mid: [61, 113, 231],
+          light: [221, 248, 255],
+        },
+      };
+      const clamp = (n) => Math.max(0, Math.min(1, n));
+      const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+      function render(canvas, palette) {
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        const { width, height } = canvas;
+        const raster = context.createImageData(width, height);
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const px = (x - width * 0.5) / (height * 0.38);
+            const py = (y - height * 0.48) / (height * 0.38);
+            const r = Math.hypot(px, py);
+            const angle = Math.atan2(py, px);
+            const grain =
+              ((x * 13 + y * 109 + ((x * y) % 131)) % 79) / 79 - 0.5;
+            const radius =
+              1 +
+              0.085 * Math.sin(angle * 3 - 0.4) +
+              0.035 * Math.cos(angle * 6);
+            const silhouette = r / radius;
+            let color = palette.background;
+            if (silhouette < 1) {
+              const z = Math.sqrt(1 - silhouette * silhouette);
+              const weave = Math.sin(
+                24 * (px * 0.54 + py * 0.85) + 10 * z + 3 * Math.sin(angle * 2),
+              );
+              const reflected = Math.pow(
+                clamp(0.37 + px * 0.24 - py * 0.44 + 0.51 * z),
+                2,
+              );
+              const sheen =
+                Math.pow(Math.max(0, weave), 9) * (0.52 + 0.35 * reflected);
+              const rim = Math.pow(1 - z, 3.8);
+              const mix = clamp(0.17 + reflected * 0.59 + weave * 0.15);
+              color = blend(palette.shade, palette.mid, mix);
+              color = blend(
+                color,
+                palette.light,
+                clamp(
+                  sheen * 0.69 +
+                    rim * 0.4 +
+                    Math.pow(
+                      Math.max(0, 1 - Math.abs(py + 0.41 + px * 0.31)),
+                      16,
+                    ) *
+                      z *
+                      0.55,
+                ),
+              );
+            } else {
+              const glow =
+                clamp(1.4 - r) * 0.77 +
+                clamp(1.8 - Math.hypot(px + 0.3, py + 0.85)) * 0.12;
+              color = blend(palette.background, palette.mid, glow * 0.32);
+            }
+            const index = (y * width + x) * 4;
+            const noise = grain * 12;
+            raster.data[index] = color[0] + noise;
+            raster.data[index + 1] = color[1] + noise;
+            raster.data[index + 2] = color[2] + noise;
+            raster.data[index + 3] = 255;
+          }
+        }
+        context.putImageData(raster, 0, 0);
+      }
+      for (const [name, palette] of Object.entries(palettes))
+        render(document.querySelector("." + name), palette);
       const range = document.querySelector("#split");
       range.addEventListener("input", () => {
         document
-          .querySelector(".print")
+          .querySelector(".compare")
           .style.setProperty("--split", range.value + "%");
         range.setAttribute("aria-valuetext", range.value + " percent warm");
       });

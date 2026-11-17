@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phase field</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        background: #11131a;
+        color: #e5e7f2;
+        font:
+          12px/1.45 system-ui,
+          sans-serif;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+      }
+      .controls {
+        position: absolute;
+        z-index: 1;
+        inset: auto 16px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        pointer-events: none;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #11151dea;
+        padding: 8px 10px;
+        border-radius: 7px;
+        border: 1px solid #444b67;
+        pointer-events: auto;
+      }
+      input {
+        width: clamp(66px, 21vw, 132px);
+        margin: 0;
+        accent-color: #ced9ff;
+      }
+      output {
+        color: #c5cbe8;
+        min-width: 3ch;
+        font-variant-numeric: tabular-nums;
+      }
+      .hint {
+        color: #c0c6dc;
+        text-align: right;
+      }
+      :focus-visible {
+        outline: 2px solid #cbd7ff;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="controls">
+      <label for="phase"
+        >Phase
+        <input id="phase" type="range" min="0" max="100" value="36" /><output
+          for="phase"
+          >36</output
+        ></label
+      >
+      <span class="hint">Slide to reshape</span>
+    </div>
+    <script>
+      const canvas = document.querySelector("#field");
+      const context = canvas.getContext("2d");
+      const range = document.querySelector("#phase");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let orientation = { x: -0.3, y: -0.24 };
+      let scheduled = false;
+      const tau = Math.PI * 2;
+      const points = Array.from({ length: 141 }, (_, i) => {
+        const u = (i / 140) * tau;
+        return { u, sin: Math.sin(u), cos: Math.cos(u) };
+      });
+
+      function world(point, v, phase) {
+        const { u, sin, cos } = point;
+        const pole = Math.sin(3 * u + phase);
+        const radius = 0.31 + 0.09 * pole;
+        const spine = 0.79 + 0.13 * Math.cos(3 * u + phase);
+        return {
+          x: (spine + radius * Math.cos(v)) * cos,
+          y: (spine + radius * Math.cos(v)) * sin,
+          z: radius * Math.sin(v) + 0.23 * Math.sin(2 * u + phase),
+        };
+      }
+
+      function draw() {
+        scheduled = false;
+        if (!context) return;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) return;
+        const ratio = Math.min(devicePixelRatio, 2);
+        if (
+          canvas.width !== Math.round(width * ratio) ||
+          canvas.height !== Math.round(height * ratio)
+        ) {
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+        }
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const scale = Math.min(width * 0.35, height * 0.33);
+        const center = { x: width / 2, y: height * 0.45 };
+        const halo = context.createRadialGradient(
+          center.x,
+          center.y,
+          0,
+          center.x,
+          center.y,
+          scale * 1.9,
+        );
+        halo.addColorStop(0, "#262b49");
+        halo.addColorStop(0.64, "#161a28");
+        halo.addColorStop(1, "#11131a");
+        context.fillStyle = halo;
+        context.fillRect(0, 0, width, height);
+        context.fillStyle = "#8d9ab63c";
+        for (let x = 16; x < width; x += 16)
+          for (let y = 16; y < height; y += 16) context.fillRect(x, y, 1, 1);
+        const phase = (Number(range.value) / 100) * tau;
+        const [sx, cx, sy, cy] = [
+          Math.sin(orientation.x),
+          Math.cos(orientation.x),
+          Math.sin(orientation.y),
+          Math.cos(orientation.y),
+        ];
+        function project({ x, y, z }) {
+          const a = x * cy - z * sy;
+          const b = x * sy + z * cy;
+          const c = y * cx - b * sx;
+          const d = y * sx + b * cx;
+          const k = 1 + 0.22 * d;
+          return [center.x + a * scale * k, center.y + c * scale * k, d];
+        }
+        for (let row = 0; row < 35; row++) {
+          const v = (row / 35) * tau;
+          context.lineWidth = 0.85;
+          let previous;
+          for (const point of points) {
+            const next = project(world(point, v, phase));
+            if (previous) {
+              const depth = Math.max(0, Math.min(1, (next[2] + 0.57) / 1.18));
+              context.strokeStyle =
+                "hsla(" +
+                (236 + row * 1.15) +
+                " 87% " +
+                (53 + depth * 34) +
+                "% / " +
+                (0.17 + depth * 0.7) +
+                ")";
+              context.beginPath();
+              context.moveTo(previous[0], previous[1]);
+              context.lineTo(next[0], next[1]);
+              context.stroke();
+            }
+            previous = next;
+          }
+        }
+        for (let i = 0; i < points.length - 1; i += 7) {
+          for (let row = 0; row < 35; row += 2) {
+            const [x, y, z] = project(
+              world(points[i], (row / 35) * tau, phase),
+            );
+            if (z < 0.06) continue;
+            context.fillStyle = "#e3e4ffae";
+            context.fillRect(x, y, 1.2, 1.2);
+          }
+        }
+      }
+
+      function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(draw);
+      }
+      new ResizeObserver(schedule).observe(canvas);
+      range.addEventListener("input", () => {
+        document.querySelector("output").value = range.value;
+        schedule();
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (reduced.matches || event.pointerType !== "mouse") return;
+        orientation = {
+          x: -0.3 + (event.offsetY / canvas.clientHeight - 0.5) * 0.95,
+          y: -0.24 + (event.offsetX / canvas.clientWidth - 0.5) * 1.45,
+        };
+        schedule();
+      });
+      schedule();
+    </script>
+  </body>
+</html>

@@ -2,6 +2,12 @@
 
 Use these on implemented work. For critiques, label issues found in a static capture separately from behavior you exercised. For a narrowly scoped edit, verify the affected slice.
 
+## Visual review
+
+- Compare the same part of the reference and output at comparable widths. Name the first thing you notice in each. Compare its scale, the amount of space left for it, and the next action you can see.
+- Check the actual rendered asset, data, or interaction. If stock examples, repeated containers, or decorative framing dominate the view, rework the first meaningful slice before adding more.
+- Record one observed mismatch and its cause. For example, “the preview reads like a settings page because its controls occupy half the card” calls for a different stage/control relationship. Changing the background alone would leave that problem in place.
+
 ## Website
 
 - Compare the chosen source and your rendered opening under the same narrow width or content stress. The rhythms or evidence can inform the page; the resulting hierarchy and artwork should suit its own offer.

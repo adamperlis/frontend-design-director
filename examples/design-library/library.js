@@ -5,9 +5,29 @@ import command from "./demos/command.html?raw";
 import priority from "./demos/priority.html?raw";
 import notice from "./demos/notice.html?raw";
 import reveal from "./demos/reveal.html?raw";
-import disclosure from "./demos/disclosure.html?raw";
+import field from "./demos/field.html?raw";
 
 const entries = [
+  {
+    id: "field",
+    title: "Phase field",
+    category: "Motion",
+    input: "Slide",
+    note: "Reshape a woven contour",
+    usage:
+      "Use as an interactive visual study. The slider provides a keyboard and touch alternative to pointer rotation.",
+    source: field,
+  },
+  {
+    id: "split",
+    title: "Split view",
+    category: "Controls",
+    input: "Slide",
+    note: "Compare two treatments",
+    usage:
+      "Use when both treatments have the same framing. Replace the example layers and update their accessible labels.",
+    source: split,
+  },
   {
     id: "signal",
     title: "Signal plot",
@@ -27,16 +47,6 @@ const entries = [
     usage:
       "Use for a reversible two-state setting. Keep the switch label stable and announce the resulting visibility.",
     source: release,
-  },
-  {
-    id: "split",
-    title: "Split view",
-    category: "Controls",
-    input: "Slide",
-    note: "Compare two treatments",
-    usage:
-      "Use when both treatments have the same framing. Replace the example layers and update their accessible labels.",
-    source: split,
   },
   {
     id: "command",
@@ -77,16 +87,6 @@ const entries = [
     usage:
       "Use for editorial transitions. Keep all content visible when reduced motion is requested.",
     source: reveal,
-  },
-  {
-    id: "disclosure",
-    title: "Foldout notes",
-    category: "Motion",
-    input: "Press",
-    note: "Open supporting details",
-    usage:
-      "Use for optional details that should stay close to the main content. The native disclosure handles keyboard operation.",
-    source: disclosure,
   },
 ];
 
@@ -158,7 +158,7 @@ function update() {
   }
   byId("result-status").textContent =
     `${visible} of ${entries.length} components`;
-  grid.classList.toggle("featured", visible === entries.length);
+
   byId("empty").hidden = visible > 0;
 }
 

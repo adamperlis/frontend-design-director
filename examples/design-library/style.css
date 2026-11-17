@@ -1,12 +1,13 @@
 @import "@fontsource-variable/onest";
+@import "@fontsource/besley/400.css";
 
 :root {
-  color-scheme: light;
-  --page: #f6f4ef;
-  --ink: #1f211c;
-  --muted: #55574d;
-  --border: #d4d3c8;
-  --accent: #294e38;
+  color-scheme: dark;
+  --page: #121213;
+  --ink: #f4f0ea;
+  --muted: #b1aca7;
+  --border: #373637;
+  --accent: #ddc5a9;
   font:
     100%/1.5 Onest,
     system-ui,
@@ -25,7 +26,7 @@ body {
   margin: 0;
 }
 ::selection {
-  background: #dbeaa9;
+  background: #705640;
 }
 a {
   color: inherit;
@@ -76,7 +77,7 @@ p {
   border-bottom: 1px solid var(--border);
 }
 .bar {
-  min-height: 72px;
+  min-height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -99,13 +100,13 @@ p {
   align-content: center;
   justify-items: start;
   padding: 5px;
-  background: var(--accent);
+  background: #302923;
   border-radius: 6px;
 }
 .mark i {
   height: 3px;
   width: 12px;
-  background: #dbeaa9;
+  background: var(--accent);
   border-radius: 2px;
 }
 .mark i:nth-child(2) {
@@ -129,24 +130,23 @@ p {
   margin-left: 4px;
 }
 .intro {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-block: clamp(40px, 6vw, 80px) 40px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  padding-block: clamp(44px, 6vw, 84px) 48px;
 }
 .intro h1 {
-  font-size: clamp(3.2rem, 7.8vw, 7.75rem);
-  line-height: 0.91;
-  letter-spacing: -0.056em;
-  word-spacing: 0.036em;
-  font-weight: 710;
+  font-family: Besley, Georgia, serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  font-weight: 400;
 }
 .intro p {
-  max-width: 30ch;
-  margin-bottom: 4px;
+  max-width: 42ch;
   color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.125rem);
 }
 #library {
   scroll-margin-top: 16px;
@@ -175,12 +175,12 @@ p {
   font-weight: 600;
 }
 .filters button:hover {
-  background: #eae8df;
+  background: #252426;
   color: var(--ink);
 }
 .filters button[aria-pressed="true"] {
   background: var(--accent);
-  color: white;
+  color: #1e1712;
 }
 .search {
   display: flex;
@@ -192,7 +192,7 @@ p {
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fffdf8;
+  background: #1b1b1d;
 }
 .search:focus-within {
   outline: 2px solid var(--accent);
@@ -208,13 +208,13 @@ p {
   font-size: 0.875rem;
 }
 .search input::placeholder {
-  color: #66675e;
+  color: #b1aca7;
 }
 .glass {
   width: 12px;
   height: 12px;
   flex: 0 0 12px;
-  border: 1.5px solid #5c6055;
+  border: 1.5px solid #b1aca7;
   border-radius: 50%;
   position: relative;
 }
@@ -223,7 +223,7 @@ p {
   position: absolute;
   width: 5px;
   height: 1.5px;
-  background: #5c6055;
+  background: #b1aca7;
   transform: rotate(45deg);
   right: -4px;
   bottom: -2px;
@@ -237,29 +237,22 @@ kbd {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 16px;
 }
 .card {
-  grid-column: span 2;
   min-width: 0;
   scroll-margin-top: 16px;
 }
-.grid.featured .card:first-child {
-  grid-column: span 4;
-}
-.grid.featured .card:nth-child(n + 3) {
-  grid-column: span 3;
-}
 .stage {
-  border: 1px solid #d1d3c6;
-  border-radius: 16px;
+  border: 1px solid #312e31;
+  border-radius: 18px;
   overflow: hidden;
-  background: #eae8df;
+  background: #17171a;
 }
 .stage iframe {
   width: 100%;
-  height: 292px;
+  height: clamp(280px, 28vw, 408px);
   border: 0;
   display: block;
 }
@@ -290,7 +283,7 @@ kbd {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 10px;
-  background: #fffdf8;
+  background: #1b1b1d;
   color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 650;
@@ -302,7 +295,7 @@ kbd {
 .empty button:hover,
 .dialog-actions a:hover,
 #close:hover {
-  background: #eae8df;
+  background: #252426;
 }
 .source span {
   margin-right: 4px;
@@ -376,8 +369,8 @@ dialog::backdrop {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
-  background: #232820;
-  color: #e5edcf;
+  background: #1a191c;
+  color: #ece2da;
   font:
     0.8125rem/1.5 ui-monospace,
     monospace;
@@ -396,7 +389,7 @@ dialog::backdrop {
 }
 .dialog-actions button {
   background: var(--accent);
-  color: #fff;
+  color: #1e1712;
 }
 @media (max-width: 900px) {
   .wrap {
@@ -404,13 +397,6 @@ dialog::backdrop {
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .card,
-  .grid.featured .card:nth-child(n + 3) {
-    grid-column: span 1;
-  }
-  .grid.featured .card:first-child {
-    grid-column: span 2;
   }
 }
 @media (max-width: 600px) {
@@ -422,11 +408,11 @@ dialog::backdrop {
   }
   .intro {
     display: grid;
-    gap: 20px;
-    padding-block: 40px 28px;
+    gap: 10px;
+    padding-block: 44px 32px;
   }
   .intro h1 {
-    font-size: clamp(3.1rem, 13.4vw, 5.5rem);
+    font-size: clamp(2.35rem, 10vw, 4rem);
   }
   .intro p {
     max-width: 36ch;
@@ -447,11 +433,8 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .grid.featured .card:first-child {
-    grid-column: span 1;
-  }
   .stage iframe {
-    height: 260px;
+    height: 250px;
   }
   .footer {
     margin-top: 40px;
@@ -478,7 +461,7 @@ dialog::backdrop {
   padding: 4px 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fffdf8;
+  background: #1b1b1d;
   color: var(--ink);
   font: inherit;
   font-size: 0.8125rem;

@@ -120,9 +120,21 @@ try {
     await section.locator(".scroll").evaluate((element) => element.scrollTop),
     0,
   );
-  const disclosure = demo("Foldout notes");
-  await disclosure.locator("summary").press("Enter");
-  assert.equal(await disclosure.locator("details").getAttribute("open"), "");
+  const field = demo("Phase field");
+  const phase = field.getByRole("slider", { name: /Phase/ });
+  const image = field.locator("canvas");
+  const initial = await image.evaluate((canvas) => canvas.toDataURL());
+  await phase.press("End");
+  assert.equal(await field.locator("output").innerText(), "100");
+  const changed = await image.evaluate(
+    (canvas) =>
+      new Promise((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => done(canvas.toDataURL())),
+        ),
+      ),
+  );
+  assert.notEqual(changed, initial);
 
   const viewCode = page.getByRole("button", {
     name: "View source for Release switch",

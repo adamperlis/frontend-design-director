@@ -11,10 +11,20 @@
 
 The demos are original, self-contained HTML files. The library displays the same source it exports. Each demo runs in its own sandbox so an interaction cannot mutate the other cards or the library. Command actions record a selection in the fixture, and the release and archive demos update local state in the current preview.
 
+## Regression check for the skill
+
+The first pass used the references for features. It led with a large title over a standard chart and switch. The featured controls worked, but the opening did not establish a compelling reason to explore a library of interactions. Adam rejected the result.
+
+For the same brief, the revised skill compares two openings with the same work: a brand-led hero with the examples further down, and a compact introduction with the live work at reading size. The second fit the primary task. Rendered with the same two demos, its first stage begins at 402 px on a 1440 × 1000 screen versus 572 px in the taller composition. On a 390 × 844 phone layout the same comparison was 364 px versus 464 px. Details helped establish a stage-led two-column layout; Bencho made trying the work in place the relevant test. The new first row pairs a field that responds to a pointer and slider with a material comparison where dragging reveals a second treatment of the same form. Both still provide keyboard and touch controls. The artwork, geometry and code are original.
+
+Use the screenshots to judge the visual change and the browser check to judge behavior. This is a same-author regression case, not a blinded test of the skill.
+
 ## Evidence
 
-- [Desktop library](previews/desktop.jpg) at 1440 × 1000
+- [Previous desktop opening](previews/before-desktop.jpg) at 1440 × 1000
+- [Taller alternative with the same demos](previews/alternate-desktop.jpg)
+- [Revised desktop library](previews/desktop.jpg) at 1440 × 1000
 - [Phone library](previews/mobile.jpg) at 390 × 844
 - [Source dialog](previews/source.jpg) at 1440 × 1000
 
-Run `node tests/design-library.mjs` from `examples` with a preview at port 4185, or set `DESIGN_BASE_URL`. The browser check exercises all eight demos, crossed purpose/input filters, search recovery, source download and local replay, keyboard focus, phone layout, and reduced motion. The earlier Proof Desk files remain available for existing direct links.
+Run `node tests/design-library.mjs` from `examples` with a preview at port 4185, or set `DESIGN_BASE_URL`. The browser check exercises all eight demos, crossed purpose/input filters, search recovery, source download and local replay, keyboard focus, phone layout, and reduced motion.
